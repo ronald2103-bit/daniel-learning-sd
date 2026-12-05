@@ -1,0 +1,17 @@
+{
+  "name": "Daniel - Learning to be Smart & Faithful",
+  "short_name": "Daniel SD",
+  "description": "Belajar anak SD Kristen: Saat Teduh, materi Kelas 1-6, kuis, persiapan TKA, dan jurnal doa.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7dc",
+  "theme_color": "#2364d2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
