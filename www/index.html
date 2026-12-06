@@ -48,6 +48,7 @@ h1{margin:0;font-size:1.35rem;font-weight:900;background:linear-gradient(90deg,#
 .char:nth-child(2) .avatar{animation-delay:.3s}.char:nth-child(3) .avatar{animation-delay:.6s}.char:nth-child(4) .avatar{animation-delay:.9s}.char:nth-child(5) .avatar{animation-delay:1.2s}
 @keyframes float{50%{transform:translateY(-8px)}}
 .happy .avatar{animation:celebrate .65s ease-in-out 3!important}@keyframes celebrate{50%{transform:scale(1.15) rotate(-6deg)}}
+.char.speaking .avatar{animation:talk .5s ease-in-out infinite!important;box-shadow:0 0 0 4px #fde68a,0 10px 18px -10px #1e1b4b}@keyframes talk{50%{transform:translateY(-4px) scale(1.06)}}
 .say{background:#fff;color:var(--ink);border-radius:16px;padding:9px 14px;font-weight:800;text-align:center;margin:14px auto 0;max-width:340px;font-size:.9rem;position:relative;box-shadow:0 10px 20px -12px #1e1b4b}.say:before{content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
 main{width:90%;max-width:1200px;margin:auto;padding-bottom:60px}
 .tabs{display:flex;gap:6px;background:#ffffffd9;padding:6px;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow);margin:6px 0 20px;width:max-content;max-width:100%;backdrop-filter:blur(10px)}
@@ -280,25 +281,60 @@ const SFX={click:()=>tone(520,.06,'triangle'),good:()=>{tone(660,.12);tone(880,.
 let voices=[];
 function loadVoices(){try{voices=('speechSynthesis' in window)?speechSynthesis.getVoices():[]}catch(e){voices=[]}}
 if('speechSynthesis' in window){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){try{speechSynthesis.onvoiceschanged=loadVoices}catch(_){}}}
+/* Suara Daniel: suara pria bahasa Indonesia. Urutan: Microsoft Ardi, Microsoft Andika, suara pria id-ID lain, lalu suara id-ID apa pun (dibuat lebih rendah). */
+const VOICE_MALE=/ardi|andika|bayu|\bmale\b|pria|laki|wavenet-[bc]|standard-[bc]|neural2-[bc]/i;
+const VOICE_FEMALE=/gadis|damayanti|female|wanita|perempuan|annisa|wavenet-[ad]|standard-[ad]/i;
 function pickVoice(){
   if(!voices.length)loadVoices();
   const id=voices.filter(v=>/^id([-_]|$)/i.test(v.lang||''));
-  return id.find(v=>/microsoft/i.test(v.name)&&/(ardi|gadis)/i.test(v.name))
-      || id.find(v=>/(ardi|gadis)/i.test(v.name))
-      || id.find(v=>/^id[-_]id$/i.test(v.lang))
+  return id.find(v=>/microsoft/i.test(v.name)&&/ardi/i.test(v.name))
+      || id.find(v=>/ardi/i.test(v.name))
+      || id.find(v=>/andika/i.test(v.name))
+      || id.find(v=>VOICE_MALE.test(v.name)&&!VOICE_FEMALE.test(v.name))
+      || id.find(v=>!VOICE_FEMALE.test(v.name))
       || id[0] || null;
 }
-const cleanSpeech = t => String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim();
+const isMaleVoice = v => !!v && VOICE_MALE.test(v.name||v.voiceURI||'') && !VOICE_FEMALE.test(v.name||v.voiceURI||'');
+/* Teks untuk dibacakan: tanpa emoji, "Allah" dibaca A-lah (pelafalan gereja Indonesia), TUHAN tidak dieja per huruf, 1:9 dibaca "1 ayat 9". */
+const cleanSpeech = t => String(t)
+  .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'')
+  .replace(/allah/gi,'Alah')
+  .replace(/\bTUHAN\b/g,'Tuhan').replace(/\bALLAH\b/g,'Alah')
+  .replace(/(\d+):(\d+)-(\d+)/g,'$1 ayat $2 sampai $3').replace(/(\d+):(\d+)/g,'$1 ayat $2')
+  .replace(/[“”"]/g,'').replace(/\s+/g,' ').trim();
+let nativeVoice=null;
+async function pickNativeVoice(tts){
+  if(nativeVoice!==null)return nativeVoice;
+  try{const r=await tts.getSupportedVoices();const list=(r&&r.voices)||[];
+    const idx=list.map((v,i)=>({v,i})).filter(x=>/^id([-_]|$)/i.test(x.v.lang||''));
+    const pick=idx.find(x=>isMaleVoice(x.v))||null;
+    nativeVoice=pick?{index:pick.i,male:true}:{index:-1,male:false};
+  }catch(e){nativeVoice={index:-1,male:false}}
+  return nativeVoice;
+}
+function danielSpeaking(on){
+  const c=document.querySelector('#characters .char');if(c)c.classList.toggle('speaking',on);
+  if(on)$('charSay').textContent='Daniel sedang membacakan...';
+}
 function speak(text){
   if(muted){toast('Suara sedang dimatikan. Tekan tombol suara untuk menyalakan.');return}
+  const say=cleanSpeech(text);
   const nativeTTS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
-  if(nativeTTS){try{nativeTTS.stop().catch(()=>{});nativeTTS.speak({text:cleanSpeech(text),lang:'id-ID',rate:.9,pitch:.9,volume:1}).catch(()=>toast('Suara belum bisa digunakan. Pastikan bahasa Indonesia terpasang di pengaturan Text-to-Speech HP.'))}catch(e){toast('Suara belum bisa digunakan.')}return}
+  if(nativeTTS){
+    (async()=>{try{await nativeTTS.stop().catch(()=>{});const nv=await pickNativeVoice(nativeTTS);
+      const opt={text:say,lang:'id-ID',rate:.92,pitch:nv.male?.95:.72,volume:1};if(nv.index>=0)opt.voice=nv.index;
+      danielSpeaking(true);await nativeTTS.speak(opt)}catch(e){toast('Suara belum bisa digunakan. Pastikan bahasa Indonesia terpasang di pengaturan Text-to-Speech HP.')}finally{danielSpeaking(false)}})();
+    return;
+  }
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){toast('Fitur bacakan tidak tersedia di browser ini.');return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cleanSpeech(text));u.lang='id-ID';u.rate=.88;u.pitch=.82;u.volume=1;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(say);u.lang='id-ID';u.volume=1;
     const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}
-    u.onerror=()=>{};speechSynthesis.speak(u)}catch(e){toast('Suara belum bisa digunakan.')}
+    // Suara pria asli: nada normal. Jika hanya ada suara wanita, nada diturunkan agar terdengar seperti Daniel.
+    if(isMaleVoice(v)){u.rate=.92;u.pitch=.95}else{u.rate=.9;u.pitch=.7}
+    u.onstart=()=>danielSpeaking(true);u.onend=u.onerror=()=>danielSpeaking(false);
+    speechSynthesis.speak(u)}catch(e){toast('Suara belum bisa digunakan.')}
 }
-function stopSpeak(){try{const n=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;if(n)n.stop().catch(()=>{});if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){try{const n=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;if(n)n.stop().catch(()=>{});if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}danielSpeaking(false)}
 
 /* ---------- 4. DATA MATERI & SOAL ----------
    Format kartu : Judul | Penjelasan | Contoh sehari-hari | Poin penting
@@ -1176,7 +1212,7 @@ const ACTIONS={
   tab:b=>{switchTab(b.dataset.tab);if(b.closest('.hero'))$('tabs').scrollIntoView({behavior:'smooth',block:'start'})},
   mute:()=>{muted=!muted;store('danielMuted',muted);updateMute();if(muted)stopSpeak();toast(muted?'Suara dimatikan':'Suara dinyalakan')},
   rekap:tampilRekap,closeModal,closeModalBg:(b,e)=>{if(e.target===b)closeModal()},copyRekap:salinRekap,exportRekap:eksporRekap,resetData,
-  speakVerse:()=>{const d=devotion();speak(d.ayat.replace(':',' ayat ')+'. '+d.teks)},
+  speakVerse:()=>{const d=devotion();speak(d.ayat+'. '+d.teks)},
   speakRenungan:()=>speak(devotion().renungan),speakDoa:()=>speak(devotion().doa),
   memorize:()=>{memoMode=!memoMode;renderDevotion()},
   star:()=>{const d=daily();if(d.star){toast('Bintang renungan hari ini sudah kamu terima. Besok ada renungan baru!');return}d.star=true;saveDaily(d);addStars(10);renderDevotion()},
