@@ -324,6 +324,7 @@ async function pickNativeVoice(tts){
   }catch(e){nativeVoice={index:-1,male:false}}
   return nativeVoice;
 }
+function sapaDaniel(kalimat){const n=nama();return (n?'Halo '+n+', ':'Halo, ')+kalimat}
 function danielSpeaking(on){
   const c=document.querySelector('#characters .char');if(c)c.classList.toggle('speaking',on);
   if(on)$('charSay').textContent='Daniel sedang membacakan...';
@@ -334,7 +335,7 @@ function speak(text){
   const nativeTTS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
   if(nativeTTS){
     (async()=>{try{await nativeTTS.stop().catch(()=>{});const nv=await pickNativeVoice(nativeTTS);
-      const opt={text:say,lang:'id-ID',rate:.92,pitch:nv.male?.95:.72,volume:1};if(nv.index>=0)opt.voice=nv.index;
+      const opt={text:say,lang:'id-ID',rate:.95,pitch:nv.male?1.05:.82,volume:1};if(nv.index>=0)opt.voice=nv.index;
       danielSpeaking(true);await nativeTTS.speak(opt)}catch(e){toast('Suara belum bisa digunakan. Pastikan bahasa Indonesia terpasang di pengaturan Text-to-Speech HP.')}finally{danielSpeaking(false)}})();
     return;
   }
@@ -342,8 +343,9 @@ function speak(text){
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(say);u.lang='id-ID';u.volume=1;
     const v=pickVoice();if(v){u.voice=v;if(/^id/i.test(v.lang||''))u.lang=v.lang}
     voiceHint(v);
-    // Suara pria asli: nada normal. Jika hanya ada suara wanita, nada diturunkan agar terdengar seperti Daniel.
-    if(isMaleVoice(v)){u.rate=.92;u.pitch=.95}else{u.rate=.9;u.pitch=.7}
+    // Suara Daniel: kakak laki-laki yang ramah. Suara pria asli dibuat sedikit cerah dan santai;
+    // jika hanya ada suara wanita, nadanya diturunkan secukupnya agar tetap hangat, tidak berat.
+    if(isMaleVoice(v)){u.rate=.95;u.pitch=1.05}else{u.rate=.95;u.pitch=.82}
     u.onstart=()=>danielSpeaking(true);u.onend=u.onerror=()=>danielSpeaking(false);
     speechSynthesis.speak(u)}catch(e){toast('Suara belum bisa digunakan.')}
 }
@@ -1225,8 +1227,8 @@ const ACTIONS={
   tab:b=>{switchTab(b.dataset.tab);if(b.closest('.hero'))$('tabs').scrollIntoView({behavior:'smooth',block:'start'})},
   mute:()=>{muted=!muted;store('danielMuted',muted);updateMute();if(muted)stopSpeak();toast(muted?'Suara dimatikan':'Suara dinyalakan')},
   rekap:tampilRekap,closeModal,closeModalBg:(b,e)=>{if(e.target===b)closeModal()},copyRekap:salinRekap,exportRekap:eksporRekap,resetData,
-  speakVerse:()=>{const d=devotion();speak(d.ayat+'. '+d.teks)},
-  speakRenungan:()=>speak(devotion().renungan),speakDoa:()=>speak(devotion().doa),
+  speakVerse:()=>{const d=devotion();speak(sapaDaniel('yuk kita hafalkan ayat hari ini!')+' '+d.ayat+'. '+d.teks+' Coba ulangi pelan-pelan, ya!')},
+  speakRenungan:()=>speak(sapaDaniel('ini renungan untukmu hari ini.')+' '+devotion().renungan),speakDoa:()=>speak('Mari kita berdoa bersama. '+devotion().doa),
   memorize:()=>{memoMode=!memoMode;renderDevotion()},
   star:()=>{const d=daily();if(d.star){toast('Bintang renungan hari ini sudah kamu terima. Besok ada renungan baru!');return}d.star=true;saveDaily(d);addStars(10);renderDevotion()},
   word:b=>pickWord(+b.dataset.k),
@@ -1234,7 +1236,7 @@ const ACTIONS={
   wordReset:()=>{WG.picked=[];WG.done=false;$('wordResult').classList.add('hidden');drawWordGame()},
   wordNext:()=>renderWordGame(true),
   subject:b=>selectSubject(b.dataset.s),
-  speakLesson:()=>{const d=DATA[state.grade][state.subject];if(d)speak(d.title+'. '+d.text+' '+d.cards.map(cardSpeech).join(' '))},
+  speakLesson:()=>{const d=DATA[state.grade][state.subject];if(d)speak(sapaDaniel('yuk kita belajar '+d.title+' bersama!')+' '+d.text+' '+d.cards.map(cardSpeech).join(' ')+' Kamu hebat! Sekarang coba kuisnya, ya.')},
   speakCard:b=>{const d=DATA[state.grade][state.subject];const i=+b.dataset.i;if(d&&d.cards[i])speak(cardSpeech(d.cards[i],i))},
   doneReading:()=>{const d=daily(),k=state.grade+'-'+state.subject;if(d.read.includes(k)){celebrate('Mantap! Sekarang coba kuisnya, yuk!');SFX.good();return}d.read.push(k);saveDaily(d);addStars(5,'Kamu sudah selesai membaca. Hebat!')},
   startQuiz,
@@ -1302,7 +1304,7 @@ function tampilProfil(pertama){
   const n=nama(),g=state.grade,daniel=document.querySelector('#characters .avatar');
   $('modalRoot').innerHTML=`<div class="modal" ${pertama?'':'data-act="closeModalBg"'}><div class="modal-box" role="dialog" aria-modal="true" aria-label="Profil anak" style="max-width:520px">
   <div style="display:flex;gap:14px;align-items:center"><div class="avatar-mini">${daniel?daniel.innerHTML:''}</div><div><h2 style="margin:0">${pertama?'Halo! Aku Daniel.':'Profil kamu'}</h2><p class="small" style="margin:4px 0 0">${pertama?'Kenalan dulu, yuk! Supaya aku bisa menemanimu belajar setiap hari.':'Ubah nama atau kelasmu kapan saja.'}</p></div></div>
-  <div class="field" style="margin-top:18px"><label for="pName">Siapa nama panggilanmu?</label><input id="pName" class="name-input" maxlength="20" placeholder="Contoh: Rina" value="${esc(n)}" autocomplete="off"></div>
+  <div class="field" style="margin-top:18px"><label for="pName">Siapa nama panggilanmu?</label><input id="pName" class="name-input" maxlength="20" placeholder="Contoh: Joy" value="${esc(n)}" autocomplete="off"></div>
   <div class="field" style="margin-top:14px"><label>Kamu kelas berapa?</label><div class="kelas-grid">${[1,2,3,4,5,6].map(k=>`<button class="kelas ${k===g?'selected':''}" data-act="pickKelas" data-k="${k}" aria-pressed="${k===g}">${k}</button>`).join('')}</div></div>
   <div class="btn-row" style="margin-top:18px"><button class="primary" data-act="saveProfil">${ic('check','sm')} ${pertama?'Ayo mulai!':'Simpan'}</button>${pertama?'<button class="secondary" data-act="skipProfil">Nanti saja</button>':'<button class="secondary" data-act="closeModal">Batal</button>'}</div></div></div>`;
   setTimeout(()=>{const i=$('pName');if(i)i.focus()},60);
