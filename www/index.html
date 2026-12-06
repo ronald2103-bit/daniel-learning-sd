@@ -282,7 +282,7 @@ let voices=[];
 function loadVoices(){try{voices=('speechSynthesis' in window)?speechSynthesis.getVoices():[]}catch(e){voices=[]}}
 if('speechSynthesis' in window){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){try{speechSynthesis.onvoiceschanged=loadVoices}catch(_){}}}
 /* Suara Daniel: suara pria bahasa Indonesia. Urutan: Microsoft Ardi, Microsoft Andika, suara pria id-ID lain, lalu suara id-ID apa pun (dibuat lebih rendah). */
-const VOICE_MALE=/ardi|andika|bayu|\bmale\b|pria|laki|wavenet-[bc]|standard-[bc]|neural2-[bc]/i;
+const VOICE_MALE=/ardi|andika|bayu|david|mark|guy|\bmale\b|pria|laki|wavenet-[bc]|standard-[bc]|neural2-[bc]/i;
 const VOICE_FEMALE=/gadis|damayanti|female|wanita|perempuan|annisa|wavenet-[ad]|standard-[ad]/i;
 function pickVoice(){
   if(!voices.length)loadVoices();
@@ -292,7 +292,14 @@ function pickVoice(){
       || id.find(v=>/andika/i.test(v.name))
       || id.find(v=>VOICE_MALE.test(v.name)&&!VOICE_FEMALE.test(v.name))
       || id.find(v=>!VOICE_FEMALE.test(v.name))
-      || id[0] || null;
+      || id[0]
+      || voices.find(v=>/david|mark|guy|\bmale\b/i.test(v.name))
+      || null;
+}
+let voiceHintShown=false;
+function voiceHint(v){
+  if(voiceHintShown)return;
+  if(!v||!/^id([-_]|$)/i.test(v.lang||'')){voiceHintShown=true;toast('Suara Bahasa Indonesia belum ada di perangkat ini. Untuk suara Daniel terbaik, buka di Microsoft Edge atau pasang suara Bahasa Indonesia di Pengaturan Windows/HP.')}
 }
 const isMaleVoice = v => !!v && VOICE_MALE.test(v.name||v.voiceURI||'') && !VOICE_FEMALE.test(v.name||v.voiceURI||'');
 /* Teks untuk dibacakan: tanpa emoji, "Allah" dibaca A-lah (pelafalan gereja Indonesia), TUHAN tidak dieja per huruf, 1:9 dibaca "1 ayat 9". */
@@ -328,7 +335,8 @@ function speak(text){
   }
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){toast('Fitur bacakan tidak tersedia di browser ini.');return}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(say);u.lang='id-ID';u.volume=1;
-    const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}
+    const v=pickVoice();if(v){u.voice=v;if(/^id/i.test(v.lang||''))u.lang=v.lang}
+    voiceHint(v);
     // Suara pria asli: nada normal. Jika hanya ada suara wanita, nada diturunkan agar terdengar seperti Daniel.
     if(isMaleVoice(v)){u.rate=.92;u.pitch=.95}else{u.rate=.9;u.pitch=.7}
     u.onstart=()=>danielSpeaking(true);u.onend=u.onerror=()=>danielSpeaking(false);
