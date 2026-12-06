@@ -1,15 +1,25 @@
-# Membuat file APK Android secara otomatis di GitHub setiap kali ada perubahan.
-# Hasilnya diunduh dari tab Actions > (pilih proses terbaru) > Artifacts > daniel-sd-apk.
+# Membuat APK Android "Daniel SD" secara otomatis.
+# - Isi aplikasi dimuat dari gpib-eirene.org, jadi perubahan materi TIDAK perlu APK baru.
+# - APK baru hanya dibuat saat pengaturan Android berubah, atau dijalankan manual (Actions > Build APK Android > Run workflow).
+# - Jika secrets ANDROID_KEYSTORE_BASE64 dan ANDROID_KEYSTORE_PASSWORD terisi, APK ditandatangani
+#   dan diterbitkan sebagai Release. Aplikasi di HP pengguna akan memberi tahu bila ada versi baru.
 name: Build APK Android
 
 on:
   push:
     branches: [main]
+    paths: ['package.json', 'capacitor.config.json', 'assets/**', 'www/offline.html', '.github/workflows/android.yml']
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,14 +35,46 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+      - name: Ikon dan layar pembuka bergambar singa
+        continue-on-error: true
+        run: |
+          npm install --no-save @capacitor/assets@^3
+          node assets/make-icons.cjs
+          npx capacitor-assets generate --android --iconBackgroundColor '#6d4aed' --splashBackgroundColor '#5b3fe0'
       - name: Izinkan akses mesin Text-to-Speech (Android 11+)
         run: |
           sed -i 's#</manifest>#  <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n</manifest>#' android/app/src/main/AndroidManifest.xml
-          grep -n "TTS_SERVICE" android/app/src/main/AndroidManifest.xml
-      - name: Build APK (debug, bisa langsung dipasang di HP)
+      - name: Nomor versi otomatis
+        run: |
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
+      - name: Build APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/daniel.keystore"
+            ./gradlew assembleRelease --no-daemon \
+              -Pandroid.injected.signing.store.file="$RUNNER_TEMP/daniel.keystore" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias=daniel \
+              -Pandroid.injected.signing.key.password="$KEYSTORE_PASSWORD"
+            cp app/build/outputs/apk/release/app-release.apk ../daniel-sd.apk
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Secrets kunci belum diisi: APK debug dibuat, tanpa Release."
+            ./gradlew assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk ../daniel-sd.apk
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: daniel-sd-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: daniel-sd.apk
+      - name: Terbitkan Release
+        if: env.SIGNED == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Daniel SD 1.0.${{ github.run_number }}
+          body: Pembaruan aplikasi Daniel SD. Unduh daniel-sd.apk lalu instal di atas versi lama; bintang, nilai, dan jurnal tetap tersimpan.
+          files: daniel-sd.apk
+          make_latest: true
