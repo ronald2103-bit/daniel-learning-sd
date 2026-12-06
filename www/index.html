@@ -103,7 +103,12 @@ table.rekap{width:100%;border-collapse:collapse;font-size:.88rem}table.rekap th,
 .timer{display:inline-flex;align-items:center;gap:6px;font-size:1.15rem}
 details{margin:10px 0}summary{cursor:pointer;font-weight:800}
 .mini-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-@media(max-width:860px){
+
+.profile-btn{padding:6px 12px 6px 6px}.ava{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85rem;flex:none}
+.kelas-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.kelas{background:#fff;border:1.5px solid var(--line);font-size:1.25rem;font-weight:900;padding:12px 0}.kelas.selected{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;box-shadow:0 8px 16px -8px #6d28d9}
+.avatar-mini{width:64px;height:74px;border-radius:20px;overflow:hidden;background:#dbeafe;flex:none;border:3px solid #fff;box-shadow:0 10px 18px -10px #1e1b4b}.avatar-mini svg{width:100%;height:100%;display:block}
+.name-input{font-size:1.15rem;font-weight:800}
+@media(max-width:860px){ .kelas-grid{grid-template-columns:repeat(3,1fr)}
  .hero{grid-template-columns:1fr;padding:22px;margin:14px 4vw}.hero-chars{order:-1}.grid,.parent-grid,.form-grid{grid-template-columns:1fr}.options.bs{grid-template-columns:1fr}
  .brand p{display:none}.appbar{padding:10px 4vw}.icon-btn .lbl{display:none}main{width:92%}
  body{padding-bottom:84px}
@@ -119,15 +124,15 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:800}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 14l2 2 4-4"/></symbol><symbol id="i-journal" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M18.4 2.6a2.1 2.1 0 1 1 3 3L16 11l-4 1 1-4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.3l6.9-1z"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16V5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></symbol><symbol id="i-abc" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 13l3-7 3 7M10.2 11h3.6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2.1.5 3L12 14.3l-2.6 1.4.5-3-2.2-2.1 3-.4z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 9-4 16-9 16z"/><path d="M4 21c3-6 7-9 12-11"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 2v20M6 8h12"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M12 20v-8"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="i-thumbup" viewBox="0 0 24 24"><path d="M7 10v12M15 5.9L14 10h5.8a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.4 22H7V10l4-8a3 3 0 0 1 4 3.9z"/></symbol><symbol id="i-thumbdown" viewBox="0 0 24 24"><path d="M17 14V2M9 18.1L10 14H4.2a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.6 2H17v12l-4 8a3 3 0 0 1-4-3.9z"/></symbol><symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol></svg>
 <header class="appbar">
   <div class="brand"><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs><rect width="100" height="100" rx="28" fill="url(#lg-head)"/><g transform="translate(50 54)"><g fill="#f97316"><circle cx="26.0" cy="0.0" r="9.5"/><circle cx="22.5" cy="13.0" r="9.5"/><circle cx="13.0" cy="22.5" r="9.5"/><circle cx="0.0" cy="26.0" r="9.5"/><circle cx="-13.0" cy="22.5" r="9.5"/><circle cx="-22.5" cy="13.0" r="9.5"/><circle cx="-26.0" cy="0.0" r="9.5"/><circle cx="-22.5" cy="-13.0" r="9.5"/><circle cx="-13.0" cy="-22.5" r="9.5"/><circle cx="-0.0" cy="-26.0" r="9.5"/><circle cx="13.0" cy="-22.5" r="9.5"/><circle cx="22.5" cy="-13.0" r="9.5"/><circle r="26"/></g><circle r="21" fill="#fb923c"/><circle cx="-13" cy="-14" r="5.5" fill="#fcd34d"/><circle cx="13" cy="-14" r="5.5" fill="#fcd34d"/><circle cx="-13" cy="-14" r="2.6" fill="#f59e0b"/><circle cx="13" cy="-14" r="2.6" fill="#f59e0b"/><circle r="17.5" fill="#fcd34d"/><circle cx="-6.5" cy="-3" r="2.4" fill="#1e293b"/><circle cx="6.5" cy="-3" r="2.4" fill="#1e293b"/><ellipse cy="7" rx="8.5" ry="6.5" fill="#fff7e0"/><path d="M-3.6 2.6h7.2L0 6.8z" fill="#7c2d12"/><path d="M0 6.8v3M-3.2 10.8q3.2 2.4 6.4 0" stroke="#7c2d12" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><path d="M80 12l2.4 5 5.5.8-4 3.8 1 5.4L80 24.4 75.1 27l1-5.4-4-3.8 5.5-.8z" fill="#fde68a"/></svg></div><div><h1>Daniel</h1><p>Learning to be Smart &amp; Faithful</p></div></div>
-  <div class="header-actions"><span class="pill" title="Total bintang"><svg class="ic fill sm" aria-hidden="true"><use href="#i-star"/></svg> <span id="starCount">0</span></span><button class="icon-btn" id="muteBtn" data-act="mute" aria-label="Suara"></button><button class="icon-btn" data-act="rekap" aria-label="Rekap Orang Tua / Guru"><svg class="ic " aria-hidden="true"><use href="#i-chart"/></svg><span class="lbl">Rekap</span></button></div>
+  <div class="header-actions"><span class="pill" title="Total bintang"><svg class="ic fill sm" aria-hidden="true"><use href="#i-star"/></svg> <span id="starCount">0</span></span><button class="icon-btn profile-btn" id="profileBtn" data-act="profile" aria-label="Profil anak"></button><button class="icon-btn" id="muteBtn" data-act="mute" aria-label="Suara"></button><button class="icon-btn" data-act="rekap" aria-label="Rekap Orang Tua / Guru"><svg class="ic " aria-hidden="true"><use href="#i-chart"/></svg><span class="lbl">Rekap</span></button></div>
 </header>
 
 <section class="hero">
   <div>
     <span class="eyebrow"><svg class="ic sm" aria-hidden="true"><use href="#i-spark"/></svg> Belajar dengan hati gembira, bertumbuh dalam hikmat Tuhan</span>
-    <h2 class="hero-title">Hai, sahabat Daniel!</h2>
+    <h2 class="hero-title" id="heroTitle">Hai, sahabat Daniel!</h2>
     <blockquote class="verse">“Kepada keempat orang muda itu Allah memberikan pengetahuan dan kepandaian tentang berbagai-bagai tulisan dan hikmat.”<cite>Daniel 1:17</cite></blockquote>
-    <p>Setiap hari adalah kesempatan untuk menjadi lebih smart dan faithful. Yuk belajar seperti Daniel!</p>
+    <p id="heroText">Setiap hari adalah kesempatan untuk menjadi lebih smart dan faithful. Yuk belajar seperti Daniel!</p>
     <div class="btn-row"><button class="light" data-act="tab" data-tab="belajar"><svg class="ic fill sm" aria-hidden="true"><use href="#i-play"/></svg> Mulai Belajar</button><button class="ghost" data-act="goUnduh" id="unduhBtn"><svg class="ic sm" aria-hidden="true"><use href="#i-download"/></svg> Unduh Aplikasi</button><button class="ghost" data-act="tab" data-tab="teduh"><svg class="ic sm" aria-hidden="true"><use href="#i-sun"/></svg> Saat Teduh</button></div>
   </div>
   <div class="hero-chars">
@@ -216,7 +221,7 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:800}
 
   <section id="jurnal" class="panel">
     <div class="card">
-      <h2 class="card-title"><span class="tile t-rose"><svg class="ic " aria-hidden="true"><use href="#i-heart"/></svg></span>Jurnal Doa Hari Ini</h2>
+      <h2 class="card-title"><span class="tile t-rose"><svg class="ic " aria-hidden="true"><use href="#i-heart"/></svg></span><span id="journalTitle">Jurnal Doa Hari Ini</span></h2>
       <p>Tuliskan hal yang kamu syukuri dan pokok doa. Jurnal tersimpan di perangkat ini.</p>
       <div class="form-grid">
         <div class="field"><label for="gratitude">Hal yang kusyukuri</label><textarea id="gratitude" placeholder="Contoh: keluarga dan teman-temanku..."></textarea></div>
@@ -257,7 +262,7 @@ let toastTimer=null;
 function toast(t){const x=$('toast');x.textContent=t;x.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.classList.add('hidden'),2600)}
 
 /* ---------- 2. PENYIMPANAN (localStorage selalu dengan try/catch) ---------- */
-const KEYS=['danielStars','danielLast','danielMuted','danielJournal','danielJournalHistory','danielQuizHistory','danielTryoutHistory','danielTKA','danielTKAHistory','danielGrade','danielDaily'];
+const KEYS=['danielStars','danielLast','danielMuted','danielJournal','danielJournalHistory','danielQuizHistory','danielTryoutHistory','danielTKA','danielTKAHistory','danielGrade','danielDaily','danielProfile','danielSkipApk'];
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){console.warn('Penyimpanan lokal tidak tersedia',e);return false}}
 function load(k,d){try{const v=localStorage.getItem(k);if(v===null)return d;const p=JSON.parse(v);return p??d}catch(e){return d}}
 function removeKey(k){try{localStorage.removeItem(k)}catch(e){}}
@@ -938,12 +943,12 @@ const LEVEL_LABEL={rendah:'Kelas 1–2',menengah:'Kelas 3–4',atas:'Kelas 5–6
 /* ---------- 7. STATE & TAMPILAN UMUM ---------- */
 const clampGrade = g => Math.min(6,Math.max(1,parseInt(g,10)||1));
 const state={grade:clampGrade(load('danielGrade',1)),subject:'Matematika'};
-const CHEERS=['Hebat! Tuhan memberkati usahamu!','Kamu rajin seperti Daniel!','Berani mencoba seperti Daud!','Bijak seperti Salomo!','Tekun seperti Nuh membuat bahtera!','Teladan yang baik seperti Timotius!'];
+const CHEERS=['Hebat, {n}! Tuhan memberkati usahamu!','{n}, kamu rajin seperti Daniel!','Berani mencoba seperti Daud, {n}!','Bijak seperti Salomo, {n}!','Tekun seperti Nuh membuat bahtera!','{n}, kamu teladan yang baik seperti Timotius!'];
 let celebrateTimer=null;
-function celebrate(msg){const c=$('characters');c.classList.remove('happy');void c.offsetWidth;c.classList.add('happy');$('charSay').textContent=msg||CHEERS[Math.floor(Math.random()*CHEERS.length)];clearTimeout(celebrateTimer);celebrateTimer=setTimeout(()=>c.classList.remove('happy'),2200)}
+function celebrate(msg){const c=$('characters');c.classList.remove('happy');void c.offsetWidth;c.classList.add('happy');$('charSay').textContent=msg||CHEERS[Math.floor(Math.random()*CHEERS.length)].replace('{n}',nama()||'sahabat');clearTimeout(celebrateTimer);celebrateTimer=setTimeout(()=>c.classList.remove('happy'),2200)}
 function stars(){return Math.max(0,parseInt(load('danielStars',0),10)||0)}
 function renderStars(){$('starCount').textContent=stars()}
-function addStars(n=10,msg){store('danielStars',stars()+n);renderStars();toast('Hebat! +'+n+' bintang');SFX.star();celebrate(msg)}
+function addStars(n=10,msg){store('danielStars',stars()+n);renderStars();toast('Hebat'+(nama()?', '+nama():'')+'! +'+n+' bintang');SFX.star();celebrate(msg)}
 function updateMute(){const b=$('muteBtn');b.innerHTML=muted?ic('mute')+'<span class="lbl">Suara Mati</span>':ic('volume')+'<span class="lbl">Suara</span>';b.setAttribute('aria-pressed',String(muted))}
 function switchTab(id){
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
@@ -956,7 +961,7 @@ let memoMode=false;
 function devotion(){const set=TEDUH[level(state.grade)];return set[(dayOfYear()+state.grade)%set.length]}
 function renderDevotion(){
   const d=devotion();
-  $('teduhLevel').innerHTML=ic('calendar','sm')+' '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • Bahan untuk '+LEVEL_LABEL[level(state.grade)]+' (ganti kelas di menu Belajar)';
+  $('teduhLevel').innerHTML=ic('calendar','sm')+' '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • Bahan untuk Kelas '+state.grade+(nama()?' • Selamat bersaat teduh, '+esc(nama())+'!':'');
   $('verseRef').textContent=d.ayat;
   $('verseText').textContent=memoMode?'“'+d.teks.split(' ').map(w=>w.length>1?w[0]+'_'.repeat(Math.max(1,w.replace(/[.,!?;:]/g,'').length-1)):w).join(' ')+'”':'“'+d.teks+'”';
   $('memoBtn').innerHTML=memoMode?ic('eye','sm')+' Tampilkan Ayat':ic('eyeoff','sm')+' Latih Hafalan';
@@ -1081,7 +1086,7 @@ function resultHTML(id){
   const repeat=m.kind==='mapel'
     ?`<button class="pink" data-act="repeatSubject" data-g="${m.grade}" data-s="${esc(m.subject)}">${ic('refresh','sm')} Ulangi Bagian Ini</button>`
     :`<button class="pink" data-act="tka" data-mode="${esc(m.mode)}">${ic('refresh','sm')} Ulangi Bagian Ini</button>`;
-  return `<div class="card ${r.pct<80?'material':''}" id="${id}-result"><h2 class="card-title"><span class="tile ${r.pct>=80?'t-amber':'t-green'}">${ic(r.pct>=80?'trophy':'sprout')}</span>${r.pct>=80?'Luar biasa!':'Terus bertumbuh!'}</h2><div class="stars" aria-label="${nStar} dari 5 bintang">${starStr}</div><p>Nilai kamu <b>${r.pct}</b> (${r.correct}/${r.total} benar).</p><p>${msg}</p>
+  return `<div class="card ${r.pct<80?'material':''}" id="${id}-result"><h2 class="card-title"><span class="tile ${r.pct>=80?'t-amber':'t-green'}">${ic(r.pct>=80?'trophy':'sprout')}</span>${r.pct>=80?'Luar biasa':'Terus bertumbuh'}${nama()?', '+esc(nama()):''}!</h2><div class="stars" aria-label="${nStar} dari 5 bintang">${starStr}</div><p>Nilai kamu <b>${r.pct}</b> (${r.correct}/${r.total} benar).</p><p>${msg}</p>
   ${wrongIdx.length?`<p>Bagian yang perlu diulang: <b>${esc(Object.keys(r.missed).join(', '))}</b>.</p>`:''}
   <div class="btn-row">${wrongIdx.length?repeat+`<button class="gold" data-act="retryWrong" data-quiz="${id}">${ic('target','sm')} Latih soal yang salah (${wrongIdx.length})</button>`:''}<button class="secondary" data-act="${m.kind==='mapel'?'startQuiz':'tka'}" ${m.kind==='mapel'?'':`data-mode="${esc(m.mode)}"`}>${ic('shuffle','sm')} Kuis acak lagi</button></div></div>`;
 }
@@ -1176,7 +1181,7 @@ function weakTopics(){
 function ringkasanLengkap(){
   const q=quizHistory(),t=loadList('danielTryoutHistory'),tk=loadList('danielTKAHistory'),j=journalHistory(),avg=avgPerSubject(),weak=weakTopics();
   const L=[];
-  L.push('REKAP DANIEL - SMART & FAITHFUL','Tanggal: '+new Date().toLocaleString('id-ID'),'Total bintang: '+stars(),'');
+  L.push('REKAP DANIEL - SMART & FAITHFUL','Nama: '+(nama()||'-')+' | Kelas: '+state.grade,'Tanggal: '+new Date().toLocaleString('id-ID'),'Total bintang: '+stars(),'');
   L.push('RATA-RATA NILAI PER MAPEL:');avg.length?avg.forEach(a=>L.push(`- ${a.subject}: rata-rata ${a.avg}, tertinggi ${a.best} (${a.n} kuis)`)):L.push('- Belum ada nilai');L.push('');
   L.push('TOPIK YANG SERING SALAH:');weak.length?weak.forEach(([k,n])=>L.push(`- ${k}: ${n} kali salah`)):L.push('- Belum ada');L.push('');
   L.push('RIWAYAT KUIS (terbaru):');q.length?q.slice(0,15).forEach(x=>L.push(`- ${x.date||'-'} | Kelas ${x.grade||'-'} | ${x.subject||'-'} | nilai ${x.score}`)):L.push('- Belum ada');L.push('');
@@ -1191,7 +1196,7 @@ function tampilRekap(){
   $('modalRoot').innerHTML=`<div class="modal" data-act="closeModalBg"><div class="modal-box" role="dialog" aria-modal="true" aria-label="Rekap Orang Tua / Guru">
   <div class="mini-head"><h2 class="card-title" style="margin:0"><span class="tile t-indigo">${ic('chart')}</span>Rekap Orang Tua / Guru</h2><button class="icon-btn" data-act="closeModal" aria-label="Tutup">${ic('x')}</button></div><p></p>
   <div class="parent-grid">
-    <div class="card"><h3>${ic('star','fill sm')} Perkembangan</h3><p>Total bintang: <b>${stars()}</b></p><p>Kuis selesai: <b>${q.length}</b> • Latihan TKA: <b>${tk.length}</b> • Tryout: <b>${t.length}</b> • Jurnal: <b>${j.length}</b></p></div>
+    <div class="card"><h3>${ic('star','fill sm')} Perkembangan</h3><p>Nama: <b>${esc(nama()||'-')}</b> • Kelas <b>${state.grade}</b></p><p>Total bintang: <b>${stars()}</b></p><p>Kuis selesai: <b>${q.length}</b> • Latihan TKA: <b>${tk.length}</b> • Tryout: <b>${t.length}</b> • Jurnal: <b>${j.length}</b></p></div>
     <div class="card"><h3>${ic('refresh','sm')} Topik yang sering salah</h3>${weak.length?'<ol>'+weak.map(([k,n])=>`<li>${esc(k)} <span class="small">(${n}×)</span></li>`).join('')+'</ol>':'<p class="empty">Belum ada catatan pengulangan.</p>'}</div>
   </div>
   <div class="card"><h3>${ic('trend','sm')} Rata-rata nilai per mapel</h3>${table(['Mapel','Jumlah kuis','Rata-rata','Tertinggi'],avg.map(a=>[a.subject,a.n,a.avg,a.best]),'Belum ada nilai.')}</div>
@@ -1211,7 +1216,7 @@ function salinRekap(){
 function eksporRekap(){
   const share=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share;
   if(share){share.share({title:'Rekap Daniel - Smart & Faithful',text:ringkasanLengkap(),dialogTitle:'Bagikan / simpan rekap'}).catch(()=>{});return}
-  try{const url=URL.createObjectURL(new Blob([ringkasanLengkap()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='rekap-daniel-'+todayKey()+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('File rekap sedang diunduh.')}catch(e){toast('Ekspor belum bisa dilakukan di browser ini.')}
+  try{const url=URL.createObjectURL(new Blob([ringkasanLengkap()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='rekap-'+((nama()||'daniel').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'daniel')+'-'+todayKey()+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('File rekap sedang diunduh.')}catch(e){toast('Ekspor belum bisa dilakukan di browser ini.')}
 }
 function resetData(){if(confirm('Hapus semua bintang, riwayat kuis, tryout, jurnal, dan rekap di perangkat ini? Tindakan ini tidak dapat dibatalkan.')){KEYS.forEach(removeKey);location.reload()}}
 
@@ -1249,6 +1254,10 @@ const ACTIONS={
   toFinish:()=>finishTryout(false),
   saveJournal,
   goUnduh:()=>{location.href='unduh.html'},
+  profile:()=>tampilProfil(false),
+  pickKelas:b=>{document.querySelectorAll('.kelas').forEach(x=>{const on=x===b;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});SFX.click()},
+  saveProfil:simpanProfil,
+  skipProfil:()=>{store('danielProfile',{name:'',asked:true});closeModal();renderProfil()},
   apkDownload:()=>{closeModal();location.href=APK_URL},
   apkSkip:b=>{store('danielSkipApk',+b.dataset.v);closeModal();toast('Baik, pengingat versi ini tidak ditampilkan lagi.')}
 };
@@ -1256,11 +1265,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('fill-input'))return;const id=t.dataset.quiz,i=+t.dataset.i;
   if(id==='tryout'){TO.answers[i]=t.value;const d=$('toDots');if(d)d.innerHTML=dotsHTML();return}
   const s=QUIZ[id];if(s&&!s.done){s.answers[i]=t.value;updateProgress(id)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modalRoot').innerHTML)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modalRoot').innerHTML&&!$('pName'))closeModal();if(e.key==='Enter'&&e.target&&e.target.id==='pName'){e.preventDefault();simpanProfil()}});
 $('grade').addEventListener('change',e=>{
   state.grade=clampGrade(e.target.value);store('danielGrade',state.grade);
   if(!subjects(state.grade).includes(state.subject))state.subject=subjects(state.grade)[0];
-  renderSubjects();renderLesson();renderDevotion();renderWordGame(false);updateTKAVisibility();
+  renderSubjects();renderLesson();renderDevotion();renderWordGame(false);updateTKAVisibility();renderProfil();
 });
 
 /* ---------- 15. MULAI APLIKASI ---------- */
@@ -1272,6 +1281,45 @@ $('grade').addEventListener('change',e=>{
   renderStars();updateMute();renderSubjects();selectSubject(state.subject);
   renderDevotion();renderWordGame(false);renderJournal(true);updateTKAVisibility();
 })();
+/* ---------- 17. PROFIL ANAK (nama & kelas) ---------- */
+function profil(){const p=load('danielProfile',null);return p&&typeof p==='object'?p:null}
+function nama(){const p=profil();return p&&p.name?String(p.name):''}
+function sapaanWaktu(){const h=new Date().getHours();return h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam'}
+function setKelas(g){
+  state.grade=clampGrade(g);store('danielGrade',state.grade);$('grade').value=String(state.grade);
+  if(!subjects(state.grade).includes(state.subject))state.subject=subjects(state.grade)[0];
+  renderSubjects();renderLesson();renderDevotion();renderWordGame(false);updateTKAVisibility();
+}
+function renderProfil(){
+  const n=nama();
+  $('heroTitle').textContent=n?sapaanWaktu()+', '+n+'!':'Hai, sahabat Daniel!';
+  $('heroText').textContent=n?'Kelas '+state.grade+' siap belajar? Setiap hari adalah kesempatan untuk menjadi lebih smart dan faithful. Yuk belajar seperti Daniel!':'Setiap hari adalah kesempatan untuk menjadi lebih smart dan faithful. Yuk belajar seperti Daniel!';
+  $('profileBtn').innerHTML='<span class="ava">'+esc(n?n.trim()[0].toUpperCase():'?')+'</span><span class="lbl">'+esc(n||'Profil')+' • Kls '+state.grade+'</span>';
+  $('journalTitle').textContent=n?'Jurnal Doa '+n+' Hari Ini':'Jurnal Doa Hari Ini';
+  $('charSay').textContent=n?'Halo, '+n+'! Ayo belajar dan berdoa bersama.':'Halo! Ayo belajar dan berdoa bersama.';
+}
+function tampilProfil(pertama){
+  const n=nama(),g=state.grade,daniel=document.querySelector('#characters .avatar');
+  $('modalRoot').innerHTML=`<div class="modal" ${pertama?'':'data-act="closeModalBg"'}><div class="modal-box" role="dialog" aria-modal="true" aria-label="Profil anak" style="max-width:520px">
+  <div style="display:flex;gap:14px;align-items:center"><div class="avatar-mini">${daniel?daniel.innerHTML:''}</div><div><h2 style="margin:0">${pertama?'Halo! Aku Daniel.':'Profil kamu'}</h2><p class="small" style="margin:4px 0 0">${pertama?'Kenalan dulu, yuk! Supaya aku bisa menemanimu belajar setiap hari.':'Ubah nama atau kelasmu kapan saja.'}</p></div></div>
+  <div class="field" style="margin-top:18px"><label for="pName">Siapa nama panggilanmu?</label><input id="pName" class="name-input" maxlength="20" placeholder="Contoh: Rina" value="${esc(n)}" autocomplete="off"></div>
+  <div class="field" style="margin-top:14px"><label>Kamu kelas berapa?</label><div class="kelas-grid">${[1,2,3,4,5,6].map(k=>`<button class="kelas ${k===g?'selected':''}" data-act="pickKelas" data-k="${k}" aria-pressed="${k===g}">${k}</button>`).join('')}</div></div>
+  <div class="btn-row" style="margin-top:18px"><button class="primary" data-act="saveProfil">${ic('check','sm')} ${pertama?'Ayo mulai!':'Simpan'}</button>${pertama?'<button class="secondary" data-act="skipProfil">Nanti saja</button>':'<button class="secondary" data-act="closeModal">Batal</button>'}</div></div></div>`;
+  setTimeout(()=>{const i=$('pName');if(i)i.focus()},60);
+}
+function simpanProfil(){
+  const i=$('pName');if(!i)return;
+  const n=i.value.replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
+  if(!n){toast('Tulis dulu nama panggilanmu, ya.');i.focus();return}
+  const sel=document.querySelector('.kelas.selected');const g=sel?+sel.dataset.k:state.grade;
+  const baru=!nama();
+  store('danielProfile',{name:n,asked:true,since:profil()?.since||today()});
+  closeModal();setKelas(g);renderProfil();
+  celebrate((baru?'Senang berkenalan, ':'Siap, ')+n+'! Ayo belajar Kelas '+g+'.');SFX.good();
+  if(baru)speak('Halo '+n+'! Selamat datang. Aku Daniel. Ayo belajar dan berdoa bersama.');
+}
+renderProfil();
+if(!profil())setTimeout(()=>{if(!$('modalRoot').innerHTML)tampilProfil(true)},500);
 /* ---------- 16. PEMBARUAN APLIKASI ANDROID ----------
    Isi aplikasi Android dimuat langsung dari situs, jadi materi selalu terbaru.
    Jika ada APK baru (misalnya perubahan fitur bawaan HP), muncul pemberitahuan untuk mengunduhnya. */
