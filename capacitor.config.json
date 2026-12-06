@@ -2,6 +2,11 @@
   "appId": "org.gpibeirene.daniel",
   "appName": "Daniel SD",
   "webDir": "www",
+  "server": {
+    "url": "https://gpib-eirene.org/daniel-learning-sd/",
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
   "android": {
     "allowMixedContent": false
   }

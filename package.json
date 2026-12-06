@@ -1,6 +1,6 @@
 {
   "name": "daniel-learning-sd",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Daniel - Learning to be Smart & Faithful (web + Android)",
   "scripts": {
@@ -12,7 +12,8 @@
     "@capacitor/android": "^7.0.0",
     "@capacitor/core": "^7.0.0",
     "@capacitor/share": "^7.0.0",
-    "@capacitor-community/text-to-speech": "^6.0.0"
+    "@capacitor-community/text-to-speech": "^6.0.0",
+    "@capacitor/app": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0"
