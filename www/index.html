@@ -108,6 +108,9 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:800}
 .kelas-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.kelas{background:#fff;border:1.5px solid var(--line);font-size:1.25rem;font-weight:900;padding:12px 0}.kelas.selected{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;box-shadow:0 8px 16px -8px #6d28d9}
 .avatar-mini{width:64px;height:74px;border-radius:20px;overflow:hidden;background:#dbeafe;flex:none;border:3px solid #fff;box-shadow:0 10px 18px -10px #1e1b4b}.avatar-mini svg{width:100%;height:100%;display:block}
 .name-input{font-size:1.15rem;font-weight:800}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.agama{background:#fff;border:1.5px solid var(--line);padding:11px 0}.agama.selected{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent}
+.ortu-box{margin-top:16px;padding:14px;border-radius:16px;background:#f1f5f9}.ortu-box .form-grid{gap:10px}
+.wa{background:#dcfce7;color:#14532d}.report-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:860px){ .kelas-grid{grid-template-columns:repeat(3,1fr)}
  .hero{grid-template-columns:1fr;padding:22px;margin:14px 4vw}.hero-chars{order:-1}.grid,.parent-grid,.form-grid{grid-template-columns:1fr}.options.bs{grid-template-columns:1fr}
  .brand p{display:none}.appbar{padding:10px 4vw}.icon-btn .lbl{display:none}main{width:92%}
@@ -121,7 +124,7 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:800}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 14l2 2 4-4"/></symbol><symbol id="i-journal" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M18.4 2.6a2.1 2.1 0 1 1 3 3L16 11l-4 1 1-4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.3l6.9-1z"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16V5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></symbol><symbol id="i-abc" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 13l3-7 3 7M10.2 11h3.6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2.1.5 3L12 14.3l-2.6 1.4.5-3-2.2-2.1 3-.4z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 9-4 16-9 16z"/><path d="M4 21c3-6 7-9 12-11"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 2v20M6 8h12"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M12 20v-8"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="i-thumbup" viewBox="0 0 24 24"><path d="M7 10v12M15 5.9L14 10h5.8a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.4 22H7V10l4-8a3 3 0 0 1 4 3.9z"/></symbol><symbol id="i-thumbdown" viewBox="0 0 24 24"><path d="M17 14V2M9 18.1L10 14H4.2a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.6 2H17v12l-4 8a3 3 0 0 1-4-3.9z"/></symbol><symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9z"/><path d="M9 14l2 2 4-4"/></symbol><symbol id="i-journal" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M18.4 2.6a2.1 2.1 0 1 1 3 3L16 11l-4 1 1-4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.3l6.9-1z"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16V5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></symbol><symbol id="i-abc" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 13l3-7 3 7M10.2 11h3.6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 7.5l1.3 2.7 3 .4-2.2 2.1.5 3L12 14.3l-2.6 1.4.5-3-2.2-2.1 3-.4z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 9-4 16-9 16z"/><path d="M4 21c3-6 7-9 12-11"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 2v20M6 8h12"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M12 20v-8"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="i-thumbup" viewBox="0 0 24 24"><path d="M7 10v12M15 5.9L14 10h5.8a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.4 22H7V10l4-8a3 3 0 0 1 4 3.9z"/></symbol><symbol id="i-thumbdown" viewBox="0 0 24 24"><path d="M17 14V2M9 18.1L10 14H4.2a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.6 2H17v12l-4 8a3 3 0 0 1-4-3.9z"/></symbol><symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol></svg>
 <header class="appbar">
   <div class="brand"><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs><rect width="100" height="100" rx="28" fill="url(#lg-head)"/><g transform="translate(50 54)"><g fill="#f97316"><circle cx="26.0" cy="0.0" r="9.5"/><circle cx="22.5" cy="13.0" r="9.5"/><circle cx="13.0" cy="22.5" r="9.5"/><circle cx="0.0" cy="26.0" r="9.5"/><circle cx="-13.0" cy="22.5" r="9.5"/><circle cx="-22.5" cy="13.0" r="9.5"/><circle cx="-26.0" cy="0.0" r="9.5"/><circle cx="-22.5" cy="-13.0" r="9.5"/><circle cx="-13.0" cy="-22.5" r="9.5"/><circle cx="-0.0" cy="-26.0" r="9.5"/><circle cx="13.0" cy="-22.5" r="9.5"/><circle cx="22.5" cy="-13.0" r="9.5"/><circle r="26"/></g><circle r="21" fill="#fb923c"/><circle cx="-13" cy="-14" r="5.5" fill="#fcd34d"/><circle cx="13" cy="-14" r="5.5" fill="#fcd34d"/><circle cx="-13" cy="-14" r="2.6" fill="#f59e0b"/><circle cx="13" cy="-14" r="2.6" fill="#f59e0b"/><circle r="17.5" fill="#fcd34d"/><circle cx="-6.5" cy="-3" r="2.4" fill="#1e293b"/><circle cx="6.5" cy="-3" r="2.4" fill="#1e293b"/><ellipse cy="7" rx="8.5" ry="6.5" fill="#fff7e0"/><path d="M-3.6 2.6h7.2L0 6.8z" fill="#7c2d12"/><path d="M0 6.8v3M-3.2 10.8q3.2 2.4 6.4 0" stroke="#7c2d12" stroke-width="1.6" fill="none" stroke-linecap="round"/></g><path d="M80 12l2.4 5 5.5.8-4 3.8 1 5.4L80 24.4 75.1 27l1-5.4-4-3.8 5.5-.8z" fill="#fde68a"/></svg></div><div><h1>Daniel</h1><p>Learning to be Smart &amp; Faithful</p></div></div>
   <div class="header-actions"><span class="pill" title="Total bintang"><svg class="ic fill sm" aria-hidden="true"><use href="#i-star"/></svg> <span id="starCount">0</span></span><button class="icon-btn profile-btn" id="profileBtn" data-act="profile" aria-label="Profil anak"></button><button class="icon-btn" id="muteBtn" data-act="mute" aria-label="Suara"></button><button class="icon-btn" data-act="rekap" aria-label="Rekap Orang Tua / Guru"><svg class="ic " aria-hidden="true"><use href="#i-chart"/></svg><span class="lbl">Rekap</span></button></div>
@@ -142,6 +145,7 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:800}
 </section>
 
 <main>
+  <div id="reportBanner" class="notice report-banner hidden"></div>
   <nav class="tabs" id="tabs" role="tablist">
     <button class="tab active" data-act="tab" data-tab="teduh" role="tab"><svg class="ic " aria-hidden="true"><use href="#i-sun"/></svg><span>Saat Teduh</span></button>
     <button class="tab" data-act="tab" data-tab="belajar" role="tab"><svg class="ic " aria-hidden="true"><use href="#i-book"/></svg><span>Belajar</span></button>
@@ -262,7 +266,7 @@ let toastTimer=null;
 function toast(t){const x=$('toast');x.textContent=t;x.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.classList.add('hidden'),2600)}
 
 /* ---------- 2. PENYIMPANAN (localStorage selalu dengan try/catch) ---------- */
-const KEYS=['danielStars','danielLast','danielMuted','danielJournal','danielJournalHistory','danielQuizHistory','danielTryoutHistory','danielTKA','danielTKAHistory','danielGrade','danielDaily','danielProfile','danielSkipApk'];
+const KEYS=['danielStars','danielLast','danielMuted','danielJournal','danielJournalHistory','danielQuizHistory','danielTryoutHistory','danielTKA','danielTKAHistory','danielGrade','danielDaily','danielProfile','danielSkipApk','danielLastReport','danielReportSnooze'];
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){console.warn('Penyimpanan lokal tidak tersedia',e);return false}}
 function load(k,d){try{const v=localStorage.getItem(k);if(v===null)return d;const p=JSON.parse(v);return p??d}catch(e){return d}}
 function removeKey(k){try{localStorage.removeItem(k)}catch(e){}}
@@ -857,8 +861,89 @@ IS | Yeremia 29:11: Tuhan memberikan hari depan yang penuh ... | harapan | Tuhan
 PG | Timotius diajar iman sejak kecil oleh nenek dan ibunya, yaitu ... | Lois dan Eunike ; Maria dan Marta ; Rut dan Naomi | Lois dan Eunike | Iman Timotius diwariskan dari Lois dan Eunike (2 Timotius 1:5). | Baca 2 Timotius 1:5.
 `);
 
-const subjects = g => ['Matematika','Bahasa Indonesia','Pancasila','Bahasa Inggris',...(g>=3?['IPAS']:[]),'PAK'];
-const ICON={'Matematika':['calc','#0ea5e9'],'Bahasa Indonesia':['abc','#6366f1'],'Pancasila':['shield','#ef4444'],'Bahasa Inggris':['globe','#8b5cf6'],'IPAS':['leaf','#10b981'],'PAK':['cross','#f59e0b']};
+/* ===== PENDIDIKAN AGAMA KATOLIK (dipilih di profil) ===== */
+M(1,'Agama Katolik','Aku anak Allah yang dikasihi','Allah menciptakan aku dan keluargaku. Aku belajar berdoa dan bersyukur sebagai anak Allah.',`
+Aku diciptakan Allah | Allah menciptakan langit, bumi, hewan, tumbuhan, dan manusia. Aku juga ciptaan Allah yang istimewa. | Saat melihat pelangi atau bunga, ucapkan: terima kasih, Allah! | Aku berharga di mata Allah.
+Tanda Salib | Orang Katolik memulai dan mengakhiri doa dengan Tanda Salib: Dalam nama Bapa dan Putra dan Roh Kudus. Amin. | Buat Tanda Salib sebelum makan dan sebelum tidur. | Tanda Salib mengingatkan kita pada Allah Tritunggal.
+Doa Bapa Kami | Yesus sendiri mengajarkan doa Bapa Kami kepada para murid. | Berdoa Bapa Kami bersama keluarga setiap malam. | Bapa Kami adalah doa yang diajarkan Yesus.
+Keluargaku | Allah memberi aku ayah, ibu, dan saudara untuk saling mengasihi. | Membantu ibu merapikan meja makan dan mendoakan keluarga. | Keluarga adalah anugerah dari Allah.
+`,`
+PG | Doa yang diajarkan Yesus kepada para murid adalah ... | Bapa Kami ; Salam Maria ; Aku Percaya | Bapa Kami | Yesus mengajarkan doa Bapa Kami kepada para murid-Nya. | Doa ini dimulai dengan kata Bapa.
+BS | Orang Katolik memulai doa dengan membuat Tanda Salib. | Benar | Doa dimulai dan diakhiri dengan Tanda Salib. | Ingat kartu kedua.
+IS | Dalam nama Bapa dan Putra dan Roh ... | Kudus | Lengkapnya: Dalam nama Bapa dan Putra dan Roh Kudus. Amin. | Lengkapi kalimat Tanda Salib.
+PG | Siapa yang menciptakan langit dan bumi? | Allah ; manusia ; matahari | Allah | Allah menciptakan langit, bumi, dan segala isinya. | Lihat kartu pertama.
+BS | Kita hanya perlu berdoa ketika sedang sedih. | Salah | Kita boleh berdoa kapan saja: pagi, sebelum makan, sebelum tidur, saat senang maupun sedih. | Kapan saja kamu berdoa?
+PG | Contoh mengasihi keluarga adalah ... | membantu ibu ; merebut mainan adik ; berteriak kepada kakak | membantu ibu | Membantu dengan senang hati adalah wujud kasih. | Pilih yang membuat keluarga senang.
+`);
+M(2,'Agama Katolik','Yesus sahabatku dan Bunda Maria','Yesus mengasihi anak-anak. Bunda Maria adalah ibu Yesus yang juga kita hormati.',`
+Yesus mengasihi anak-anak | Yesus berkata: biarkanlah anak-anak itu datang kepada-Ku. Yesus senang bersama anak-anak. | Bercerita kepada Yesus dalam doa tentang hari-harimu. | Aku sahabat Yesus.
+Keluarga Kudus Nazaret | Yesus tumbuh dalam keluarga bersama Bunda Maria dan Santo Yosef di Nazaret. | Menaati ayah dan ibu seperti Yesus taat kepada Maria dan Yosef. | Keluarga Kudus adalah teladan keluarga kita.
+Doa Salam Maria | Doa Salam Maria berasal dari salam Malaikat Gabriel kepada Maria: Salam Maria, penuh rahmat, Tuhan sertamu. | Berdoa Salam Maria bersama keluarga. | Kita menghormati Maria sebagai Bunda Yesus.
+Malaikat pelindung | Gereja mengajarkan bahwa Allah memberi setiap orang malaikat pelindung yang menjaga. | Berdoa kepada malaikat pelindung sebelum berangkat sekolah. | Allah selalu menjagaku.
+`,`
+PG | Siapa nama ibu Yesus? | Maria ; Marta ; Elisabet | Maria | Bunda Maria adalah ibu Yesus. | Lihat kartu Doa Salam Maria.
+BS | Yesus tumbuh di Nazaret bersama Maria dan Yosef. | Benar | Keluarga Kudus tinggal di Nazaret. | Ingat kartu Keluarga Kudus.
+IS | Salam Maria, penuh rahmat, Tuhan ... | sertamu | Lengkapnya: Salam Maria, penuh rahmat, Tuhan sertamu. | Artinya Tuhan bersamamu.
+PG | Malaikat yang memberi salam kepada Maria adalah Malaikat ... | Gabriel ; Mikael ; Rafael | Gabriel | Malaikat Gabriel memberi kabar gembira kepada Maria. | Namanya diawali huruf G.
+BS | Yesus tidak suka bermain bersama anak-anak. | Salah | Yesus mengasihi dan menerima anak-anak. | Ingat kartu pertama.
+IS | Ayah Yesus di dunia bernama Santo ... | Yosef ; Yusuf | Santo Yosef menjaga Yesus dan Maria. | Ia seorang tukang kayu.
+`);
+M(3,'Agama Katolik','Aku anggota Gereja','Melalui Sakramen Baptis kita menjadi anggota Gereja. Kita berdoa dan beribadah bersama umat.',`
+Sakramen Baptis | Baptis adalah sakramen pertama. Melalui Baptis kita menjadi anak Allah dan anggota Gereja. | Tanyakan kepada orang tua kapan dan di mana kamu dibaptis. | Baptis adalah pintu masuk menjadi orang Katolik.
+Doa Rosario | Rosario adalah doa renungan hidup Yesus bersama Bunda Maria, dengan doa Bapa Kami, Salam Maria, dan Kemuliaan. | Berdoa satu peristiwa Rosario bersama keluarga di bulan Mei atau Oktober. | Bulan Mei dan Oktober adalah bulan Maria.
+Merayakan Ekaristi | Setiap Minggu umat berkumpul merayakan Misa atau Ekaristi untuk mendengarkan Sabda dan menyambut Tubuh Kristus. | Ikut Misa hari Minggu bersama keluarga dan duduk dengan tenang. | Hari Minggu adalah Hari Tuhan.
+Gereja sebagai keluarga | Gereja adalah umat Allah yang berkumpul. Gedung gereja adalah tempat umat berdoa bersama. | Ikut sekolah Minggu atau kegiatan anak di paroki. | Kita semua saudara dalam Kristus.
+`,`
+PG | Sakramen pertama yang membuat kita menjadi anggota Gereja adalah ... | Baptis ; Perkawinan ; Imamat | Baptis | Baptis adalah sakramen pertama, pintu masuk menjadi anggota Gereja. | Lihat kartu pertama.
+BS | Doa Rosario merenungkan hidup Yesus bersama Bunda Maria. | Benar | Dalam Rosario kita merenungkan peristiwa hidup Yesus bersama Maria. | Ingat kartu kedua.
+IS | Perayaan Ekaristi disebut juga ... | Misa ; misa kudus | Ekaristi disebut juga Misa. | Empat huruf, diawali M.
+PG | Bulan yang dikhususkan untuk menghormati Maria adalah ... | Mei dan Oktober ; Januari dan Februari ; Juli dan Agustus | Mei dan Oktober | Bulan Mei dan Oktober adalah bulan Maria. | Lihat kartu Doa Rosario.
+BS | Hari Minggu adalah Hari Tuhan. | Benar | Umat merayakan Ekaristi pada hari Minggu untuk mengenang kebangkitan Yesus. | Ingat kartu ketiga.
+IS | Doa Rosario terdiri dari doa Bapa Kami, Salam ..., dan Kemuliaan. | Maria | Doa Salam Maria diulang sepuluh kali dalam setiap peristiwa. | Nama ibu Yesus.
+`);
+M(4,'Agama Katolik','Kitab Suci dan hati nurani','Kitab Suci adalah Sabda Allah. Hati nurani menolong kita memilih yang baik sesuai kehendak Allah.',`
+Kitab Suci Katolik | Kitab Suci Katolik berisi 73 kitab: 46 kitab Perjanjian Lama dan 27 kitab Perjanjian Baru. | Membaca satu kisah dari Kitab Suci bersama keluarga setiap minggu. | Kitab Suci adalah Sabda Allah.
+Sepuluh Perintah Allah | Allah memberikan Sepuluh Perintah kepada Musa di Gunung Sinai sebagai pedoman hidup. | Menghormati orang tua dan tidak berbohong adalah bagian dari Sepuluh Perintah Allah. | Hukum Allah menuntun kita hidup baik.
+Hati nurani | Hati nurani adalah suara hati yang membantu kita membedakan yang baik dan yang buruk. | Saat tergoda menyontek, dengarkan suara hati dan pilih jujur. | Biasakan mendengarkan suara hati.
+Doa Aku Percaya | Doa Aku Percaya (Syahadat Para Rasul) berisi pokok-pokok iman Katolik. | Mengucapkan Aku Percaya dengan sungguh-sungguh saat Misa atau doa Rosario. | Aku Percaya adalah pengakuan iman kita.
+`,`
+PG | Jumlah kitab dalam Kitab Suci Katolik adalah ... | 66 ; 73 ; 39 ; 27 | 73 | Kitab Suci Katolik berisi 73 kitab: 46 Perjanjian Lama dan 27 Perjanjian Baru. | Lihat kartu pertama.
+BS | Sepuluh Perintah Allah diberikan kepada Musa di Gunung Sinai. | Benar | Allah memberikan Sepuluh Perintah kepada Musa di Gunung Sinai. | Ingat kartu kedua.
+IS | Suara hati yang membantu kita membedakan baik dan buruk disebut hati ... | nurani | Hati nurani menuntun kita memilih yang baik. | Lihat kartu ketiga.
+PG | Doa yang berisi pokok-pokok iman Katolik adalah ... | Aku Percaya ; Bapa Kami ; Salam Maria | Aku Percaya | Aku Percaya atau Syahadat Para Rasul berisi pengakuan iman kita. | Lihat kartu keempat.
+BS | Perjanjian Baru berisi 27 kitab. | Benar | Perjanjian Baru terdiri dari 27 kitab, mulai dari Injil Matius sampai Wahyu. | Ingat kartu pertama.
+IS | Sepuluh Perintah Allah diberikan kepada nabi ... | Musa | Musa menerima Sepuluh Perintah Allah di Gunung Sinai. | Ia memimpin bangsa Israel keluar dari Mesir.
+`);
+M(5,'Agama Katolik','Tujuh sakramen dan tahun liturgi','Sakramen adalah tanda kasih Allah yang kelihatan. Tahun liturgi menolong kita merayakan hidup Yesus sepanjang tahun.',`
+Tujuh sakramen | Gereja Katolik memiliki tujuh sakramen: Baptis, Krisma, Ekaristi, Tobat, Pengurapan Orang Sakit, Imamat, dan Perkawinan. | Mengikuti persiapan Komuni Pertama atau Krisma di paroki. | Sakramen adalah tanda kehadiran Allah.
+Sakramen Tobat | Dalam Sakramen Tobat kita mengakui dosa kepada imam dan menerima pengampunan dari Allah. | Memeriksa batin sebelum mengaku dosa, lalu berniat memperbaiki diri. | Allah selalu mau mengampuni.
+Tahun liturgi | Tahun liturgi terdiri dari masa Adven, Natal, Prapaskah, Paskah, dan masa Biasa, masing-masing dengan warna liturgi. | Ungu untuk Adven dan Prapaskah, putih untuk Natal dan Paskah, hijau untuk masa Biasa. | Setiap masa liturgi mengajak kita mengenang karya Yesus.
+Santo dan santa teladan | Orang kudus adalah teladan hidup beriman. Santo Fransiskus Asisi mencintai alam dan orang miskin. | Merawat tanaman dan hewan seperti Santo Fransiskus Asisi. | Kita semua dipanggil menjadi kudus.
+`,`
+PG | Jumlah sakramen dalam Gereja Katolik adalah ... | 5 ; 7 ; 10 ; 12 | 7 | Ada tujuh sakramen, dari Baptis sampai Perkawinan. | Lihat kartu pertama.
+BS | Dalam Sakramen Tobat kita menerima pengampunan dari Allah. | Benar | Melalui imam, Allah mengampuni dosa orang yang sungguh menyesal. | Ingat kartu kedua.
+IS | Masa persiapan menyambut Natal disebut masa ... | Adven | Adven adalah masa penantian kelahiran Yesus. | Warnanya ungu.
+PG | Warna liturgi pada masa Biasa adalah ... | hijau ; ungu ; putih ; merah | hijau | Masa Biasa memakai warna hijau, lambang harapan dan pertumbuhan. | Lihat kartu tahun liturgi.
+BS | Sakramen Krisma disebut juga Sakramen Penguatan. | Benar | Krisma menguatkan kita dengan Roh Kudus. | Krisma = penguatan.
+IS | Santo yang terkenal mencintai alam dan hewan adalah Santo Fransiskus ... | Asisi ; Assisi | Santo Fransiskus Asisi mencintai seluruh ciptaan. | Nama kota di Italia.
+`);
+M(6,'Agama Katolik','Gereja yang hidup dan diutus','Gereja itu satu, kudus, katolik, dan apostolik. Setiap anak Katolik diutus menjadi garam dan terang di tengah masyarakat.',`
+Sifat-sifat Gereja | Dalam Aku Percaya kita mengakui Gereja yang satu, kudus, katolik, dan apostolik. | Bersatu dengan umat paroki walaupun berbeda asal dan suku. | Katolik berarti umum atau untuk semua orang.
+Hierarki Gereja | Gereja dipimpin oleh Paus sebagai pemimpin Gereja Katolik sedunia, dibantu para uskup, imam, dan diakon. | Mendoakan Paus, uskup, dan pastor paroki dalam doa umat. | Para pemimpin Gereja melayani umat.
+Panggilan hidup | Allah memanggil setiap orang: menjadi imam, biarawan atau biarawati, atau membangun keluarga Katolik. | Bertanya kepada pastor atau suster tentang cara mereka melayani. | Setiap panggilan berharga untuk melayani Allah.
+Garam dan terang dunia | Yesus mengajak kita menjadi garam dan terang dunia: membawa kebaikan, menghargai sesama yang berbeda iman, dan peduli kepada yang kecil. | Ikut aksi berbagi atau aksi puasa pembangunan saat Prapaskah. | Iman tampak dalam perbuatan kasih.
+`,`
+PG | Pemimpin Gereja Katolik sedunia adalah ... | Paus ; Uskup ; Diakon ; Katekis | Paus | Paus memimpin Gereja Katolik sedunia, dibantu para uskup. | Lihat kartu hierarki Gereja.
+BS | Kata katolik berarti umum atau untuk semua orang. | Benar | Gereja Katolik terbuka bagi semua bangsa. | Ingat kartu pertama.
+IS | Gereja itu satu, kudus, katolik, dan ... | apostolik | Apostolik berarti berasal dari para rasul. | Berasal dari kata rasul.
+PG | Yesus mengajak kita menjadi garam dan ... dunia. | terang ; air ; batu | terang | Garam dan terang dunia berarti membawa kebaikan bagi sesama (Matius 5:13-14). | Lihat kartu keempat.
+BS | Hanya imam yang mendapat panggilan dari Allah. | Salah | Allah memanggil setiap orang, termasuk untuk membangun keluarga Katolik. | Ingat kartu panggilan hidup.
+IS | Pemimpin sebuah keuskupan disebut ... | uskup | Uskup memimpin keuskupan dan dibantu para imam. | Lihat kartu hierarki.
+`);
+
+const agama = () => { try{const p=JSON.parse(localStorage.getItem('danielProfile')||'null');return p&&p.agama==='katolik'?'katolik':'kristen'}catch(e){return 'kristen'} };
+const subjects = g => ['Matematika','Bahasa Indonesia','Pancasila','Bahasa Inggris',...(g>=3?['IPAS']:[]),agama()==='katolik'?'Agama Katolik':'PAK'];
+const ICON={'Matematika':['calc','#0ea5e9'],'Bahasa Indonesia':['abc','#6366f1'],'Pancasila':['shield','#ef4444'],'Bahasa Inggris':['globe','#8b5cf6'],'IPAS':['leaf','#10b981'],'PAK':['cross','#f59e0b'],'Agama Katolik':['cross','#0ea5e9']};
 
 /* ---------- 5. DATA TKA KELAS 6 ---------- */
 const TKA_BANK={};
@@ -961,6 +1046,8 @@ function switchTab(id){
 /* ---------- 8. SAAT TEDUH ---------- */
 let memoMode=false;
 function devotion(){const set=TEDUH[level(state.grade)];return set[(dayOfYear()+state.grade)%set.length]}
+const TANDA_SALIB='Dalam nama Bapa dan Putra dan Roh Kudus. Amin.';
+function doaHariIni(){const d=devotion();return agama()==='katolik'?TANDA_SALIB+' '+d.doa+' '+TANDA_SALIB:d.doa}
 function renderDevotion(){
   const d=devotion();
   $('teduhLevel').innerHTML=ic('calendar','sm')+' '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • Bahan untuk Kelas '+state.grade+(nama()?' • Selamat bersaat teduh, '+esc(nama())+'!':'');
@@ -968,7 +1055,7 @@ function renderDevotion(){
   $('verseText').textContent=memoMode?'“'+d.teks.split(' ').map(w=>w.length>1?w[0]+'_'.repeat(Math.max(1,w.replace(/[.,!?;:]/g,'').length-1)):w).join(' ')+'”':'“'+d.teks+'”';
   $('memoBtn').innerHTML=memoMode?ic('eye','sm')+' Tampilkan Ayat':ic('eyeoff','sm')+' Latih Hafalan';
   $('renungan').textContent=d.renungan;
-  $('doaText').textContent='“'+d.doa+'”';
+  $('doaText').textContent='“'+doaHariIni()+'”';
   const dy=daily();$('starBtn').innerHTML=dy.star?ic('check','sm')+' Bintang hari ini sudah diterima':ic('star','fill sm')+' +10 Aku sudah merenungkan';
 }
 const WG={idx:0,target:[],pool:[],picked:[],done:false};
@@ -1205,6 +1292,7 @@ function tampilRekap(){
   <div class="card"><h3>${ic('quiz','sm')} Riwayat kuis</h3>${table(['Tanggal','Kelas','Mapel','Nilai'],q.slice(0,15).map(x=>[x.date||'-',x.grade||'-',x.subject||'-',x.score]),'Belum ada kuis selesai.')}</div>
   <div class="card"><h3>${ic('target','sm')} Riwayat latihan & tryout TKA</h3>${table(['Tanggal','Jenis','Nilai','Benar/Salah','Waktu','Perlu diulang'],[...tk.slice(0,10).map(x=>[x.date,'Latihan '+x.label,x.score,x.correct+'/'+x.total,'-',Object.keys(x.missed||{}).join(', ')||'-']),...t.slice(0,10).map(x=>[x.date,x.label||'Tryout',tryoutScore(x),x.correct+' / '+x.wrong,Math.floor((x.used||0)/60)+' mnt '+((x.used||0)%60)+' dtk',(x.topics||[]).join(', ')||'-'])],'Belum ada latihan TKA atau tryout.')}</div>
   <div class="card"><h3>${ic('heart','sm')} Riwayat jurnal doa</h3>${table(['Tanggal','Syukur','Pokok doa'],j.slice(0,10).map(x=>[x.date,x.gratitude||'-',x.prayer||'-']),'Belum ada jurnal.')}</div>
+  <div class="card"><h3>${ic('chat','sm')} Kirim laporan ke orang tua</h3><p class="small">Laporan 7 hari terakhir${nama()?' untuk '+esc(nama()):''}. ${profil()?.wa||profil()?.email?'Kontak tersimpan di profil.':'Isi nomor WhatsApp atau email ortu di Profil agar langsung terisi.'}</p><div class="btn-row"><button class="wa" data-act="sendWa">${ic('chat','sm')} Kirim via WhatsApp</button><button class="secondary" data-act="sendEmail">${ic('mail','sm')} Kirim via Email</button><button class="secondary" data-act="profile">${ic('journal','sm')} Ubah kontak ortu</button></div></div>
   <div class="btn-row"><button class="primary" data-act="copyRekap">${ic('copy','sm')} Salin Ringkasan</button><button class="secondary" data-act="exportRekap">${ic('download','sm')} Ekspor TXT</button><button class="pink" data-act="resetData">${ic('trash','sm')} Reset Data</button><button class="secondary" data-act="closeModal">Tutup</button></div>
   </div></div>`;
   const first=$('modalRoot').querySelector('[data-act=copyRekap]');if(first)first.focus();
@@ -1228,7 +1316,7 @@ const ACTIONS={
   mute:()=>{muted=!muted;store('danielMuted',muted);updateMute();if(muted)stopSpeak();toast(muted?'Suara dimatikan':'Suara dinyalakan')},
   rekap:tampilRekap,closeModal,closeModalBg:(b,e)=>{if(e.target===b)closeModal()},copyRekap:salinRekap,exportRekap:eksporRekap,resetData,
   speakVerse:()=>{const d=devotion();speak(sapaDaniel('yuk kita hafalkan ayat hari ini!')+' '+d.ayat+'. '+d.teks+' Coba ulangi pelan-pelan, ya!')},
-  speakRenungan:()=>speak(sapaDaniel('ini renungan untukmu hari ini.')+' '+devotion().renungan),speakDoa:()=>speak('Mari kita berdoa bersama. '+devotion().doa),
+  speakRenungan:()=>speak(sapaDaniel('ini renungan untukmu hari ini.')+' '+devotion().renungan),speakDoa:()=>speak('Mari kita berdoa bersama. '+doaHariIni()),
   memorize:()=>{memoMode=!memoMode;renderDevotion()},
   star:()=>{const d=daily();if(d.star){toast('Bintang renungan hari ini sudah kamu terima. Besok ada renungan baru!');return}d.star=true;saveDaily(d);addStars(10);renderDevotion()},
   word:b=>pickWord(+b.dataset.k),
@@ -1259,6 +1347,8 @@ const ACTIONS={
   profile:()=>tampilProfil(false),
   pickKelas:b=>{document.querySelectorAll('.kelas').forEach(x=>{const on=x===b;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});SFX.click()},
   saveProfil:simpanProfil,
+  pickAgama:b=>{document.querySelectorAll('.agama').forEach(x=>{const on=x===b;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});SFX.click()},
+  sendWa:()=>kirimLaporan('wa'),sendEmail:()=>kirimLaporan('email'),hideReport:()=>{store('danielReportSnooze',Date.now());$('reportBanner').classList.add('hidden')},
   skipProfil:()=>{store('danielProfile',{name:'',asked:true});closeModal();renderProfil()},
   apkDownload:()=>{closeModal();location.href=APK_URL},
   apkSkip:b=>{store('danielSkipApk',+b.dataset.v);closeModal();toast('Baik, pengingat versi ini tidak ditampilkan lagi.')}
@@ -1301,11 +1391,14 @@ function renderProfil(){
   $('charSay').textContent=n?'Halo, '+n+'! Ayo belajar dan berdoa bersama.':'Halo! Ayo belajar dan berdoa bersama.';
 }
 function tampilProfil(pertama){
-  const n=nama(),g=state.grade,daniel=document.querySelector('#characters .avatar');
+  const n=nama(),g=state.grade,daniel=document.querySelector('#characters .avatar'),p=profil()||{},ag=agama();
   $('modalRoot').innerHTML=`<div class="modal" ${pertama?'':'data-act="closeModalBg"'}><div class="modal-box" role="dialog" aria-modal="true" aria-label="Profil anak" style="max-width:520px">
   <div style="display:flex;gap:14px;align-items:center"><div class="avatar-mini">${daniel?daniel.innerHTML:''}</div><div><h2 style="margin:0">${pertama?'Halo! Aku Daniel.':'Profil kamu'}</h2><p class="small" style="margin:4px 0 0">${pertama?'Kenalan dulu, yuk! Supaya aku bisa menemanimu belajar setiap hari.':'Ubah nama atau kelasmu kapan saja.'}</p></div></div>
   <div class="field" style="margin-top:18px"><label for="pName">Siapa nama panggilanmu?</label><input id="pName" class="name-input" maxlength="20" placeholder="Contoh: Joy" value="${esc(n)}" autocomplete="off"></div>
   <div class="field" style="margin-top:14px"><label>Kamu kelas berapa?</label><div class="kelas-grid">${[1,2,3,4,5,6].map(k=>`<button class="kelas ${k===g?'selected':''}" data-act="pickKelas" data-k="${k}" aria-pressed="${k===g}">${k}</button>`).join('')}</div></div>
+  <div class="field" style="margin-top:14px"><label>Agama</label><div class="seg">${['kristen','katolik'].map(a=>`<button class="agama ${a===ag?'selected':''}" data-act="pickAgama" data-a="${a}" aria-pressed="${a===ag}">${a==='kristen'?'Kristen':'Katolik'}</button>`).join('')}</div></div>
+  <div class="ortu-box"><b>Untuk orang tua (opsional)</b><p class="small" style="margin:4px 0 10px">Laporan belajar mingguan dikirim lewat WhatsApp atau email. Data hanya tersimpan di perangkat ini.</p>
+  <div class="form-grid"><div class="field"><label for="pWa">No. WhatsApp ortu</label><input id="pWa" inputmode="tel" placeholder="08xxxxxxxxxx" value="${esc(p.wa||'')}" autocomplete="off"></div><div class="field"><label for="pEmail">Email ortu</label><input id="pEmail" type="email" inputmode="email" placeholder="ayah.ibu@email.com" value="${esc(p.email||'')}" autocomplete="off"></div></div></div>
   <div class="btn-row" style="margin-top:18px"><button class="primary" data-act="saveProfil">${ic('check','sm')} ${pertama?'Ayo mulai!':'Simpan'}</button>${pertama?'<button class="secondary" data-act="skipProfil">Nanti saja</button>':'<button class="secondary" data-act="closeModal">Batal</button>'}</div></div></div>`;
   setTimeout(()=>{const i=$('pName');if(i)i.focus()},60);
 }
@@ -1314,12 +1407,56 @@ function simpanProfil(){
   const n=i.value.replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
   if(!n){toast('Tulis dulu nama panggilanmu, ya.');i.focus();return}
   const sel=document.querySelector('.kelas.selected');const g=sel?+sel.dataset.k:state.grade;
+  const agSel=document.querySelector('.agama.selected');const ag=agSel?agSel.dataset.a:agama();
+  const wa=($('pWa')?.value||'').replace(/[^0-9+]/g,'').slice(0,16);
+  const email=($('pEmail')?.value||'').trim().slice(0,80);
+  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast('Alamat email orang tua belum benar, ya.');$('pEmail').focus();return}
+  if(wa&&normWa(wa).length<10){toast('Nomor WhatsApp orang tua belum benar, ya.');$('pWa').focus();return}
   const baru=!nama();
-  store('danielProfile',{name:n,asked:true,since:profil()?.since||today()});
-  closeModal();setKelas(g);renderProfil();
+  store('danielProfile',{...(profil()||{}),name:n,asked:true,since:profil()?.since||today(),agama:ag,wa,email});
+  closeModal();if(!subjects(g).includes(state.subject))state.subject=subjects(g)[0];setKelas(g);renderProfil();renderDevotion();cekLaporanMingguan();
   celebrate((baru?'Senang berkenalan, ':'Siap, ')+n+'! Ayo belajar Kelas '+g+'.');SFX.good();
   if(baru)speak('Halo '+n+'! Selamat datang. Aku Daniel. Ayo belajar dan berdoa bersama.');
 }
+/* ---------- 18. LAPORAN BELAJAR KE ORANG TUA (WhatsApp / email) ----------
+   Laporan disusun di perangkat lalu dibuka di WhatsApp atau aplikasi email; anak/ortu tinggal menekan Kirim. */
+function normWa(x){let d=String(x||'').replace(/[^0-9]/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d}
+function tglItem(x){if(x.ts)return x.ts;const m=String(x.date||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0}
+function laporanOrtu(){
+  const now=Date.now(),dari=now-7*864e5,n=nama()||'Ananda',ag=agama()==='katolik'?'Katolik':'Kristen';
+  const q=quizHistory().filter(x=>tglItem(x)>=dari),t=loadList('danielTryoutHistory').filter(x=>tglItem(x)>=dari),tk=loadList('danielTKAHistory').filter(x=>tglItem(x)>=dari),j=journalHistory().filter(x=>tglItem(x)>=dari);
+  const per={};q.forEach(x=>{const k=x.subject||'Lainnya';(per[k]=per[k]||[]).push(+x.score||0)});
+  const avgAll=q.length?Math.round(q.reduce((a,x)=>a+(+x.score||0),0)/q.length):0;
+  const weak={};[...q,...tk,...t].forEach(x=>{if(x.missed&&typeof x.missed==='object'&&!Array.isArray(x.missed))Object.entries(x.missed).forEach(([k,v])=>weak[k]=(weak[k]||0)+v)});
+  const fmt=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+  const L=['📚 *Laporan Belajar Daniel Learning*','Nama: '+n+' • Kelas '+state.grade+' • '+ag,'Periode: '+fmt(dari)+' – '+fmt(now)+' '+new Date().getFullYear(),''];
+  L.push('⭐ Total bintang: '+stars());
+  if(q.length){L.push('🧠 Kuis minggu ini: '+q.length+' kali, rata-rata nilai '+avgAll);Object.entries(per).forEach(([k,v])=>L.push('   • '+k+': '+Math.round(v.reduce((a,b)=>a+b,0)/v.length)+' ('+v.length+' kuis)'))}
+  else L.push('🧠 Belum ada kuis minggu ini. Yuk semangati '+n+' untuk berlatih!');
+  if(tk.length||t.length)L.push('🎯 Latihan TKA: '+tk.length+' kali • Tryout: '+t.length+' kali'+(t.length?' (nilai terakhir '+tryoutScore(t[0])+')':''));
+  const w=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  L.push(w.length?'🔁 Perlu diulang: '+w.map(([k])=>k).join('; '):'🔁 Perlu diulang: tidak ada, hebat!');
+  L.push('🙏 Jurnal doa: '+j.length+' hari'+(j[0]&&j[0].gratitude?' • Syukur terakhir: "'+String(j[0].gratitude).slice(0,80)+'"':''));
+  L.push('','Terima kasih sudah mendampingi '+n+' belajar dan berdoa 💛','gpib-eirene.org/daniel-learning-sd');
+  return L.join('\n');
+}
+function kirimLaporan(cara){
+  const p=profil()||{},teks=laporanOrtu(),n=nama()||'Ananda';
+  if(cara==='wa'){const no=normWa(p.wa);location.href='https://wa.me/'+(no||'')+'?text='+encodeURIComponent(teks)}
+  else{const body=teks.replace(/\*/g,'').replace(/\n/g,'\r\n');location.href='mailto:'+encodeURIComponent(p.email||'')+'?subject='+encodeURIComponent('Laporan Belajar '+n+' - Daniel Learning')+'&body='+encodeURIComponent(body)}
+  store('danielLastReport',Date.now());$('reportBanner').classList.add('hidden');toast(cara==='wa'?'Membuka WhatsApp...':'Membuka aplikasi email...');
+}
+function cekLaporanMingguan(){
+  const p=profil(),b=$('reportBanner');if(!b)return;
+  if(!p||!(p.wa||p.email)){b.classList.add('hidden');return}
+  const last=+load('danielLastReport',0)||0,snooze=+load('danielReportSnooze',0)||0,now=Date.now();
+  const aktif=quizHistory().some(x=>tglItem(x)>=now-7*864e5)||journalHistory().some(x=>tglItem(x)>=now-7*864e5);
+  if(aktif&&now-last>7*864e5&&now-snooze>864e5){
+    b.innerHTML=`<span>${ic('chat','sm')} Sudah seminggu! Kirim laporan belajar${nama()?' '+esc(nama()):''} ke orang tua?</span><span class="btn-row" style="margin:0">${p.wa?`<button class="wa" data-act="sendWa">${ic('chat','sm')} WhatsApp</button>`:''}${p.email?`<button class="secondary" data-act="sendEmail">${ic('mail','sm')} Email</button>`:''}<button class="secondary" data-act="hideReport">Nanti</button></span>`;
+    b.classList.remove('hidden');
+  }else b.classList.add('hidden');
+}
+cekLaporanMingguan();
 renderProfil();
 if(!profil())setTimeout(()=>{if(!$('modalRoot').innerHTML)tampilProfil(true)},500);
 /* ---------- 16. PEMBARUAN APLIKASI ANDROID ----------
