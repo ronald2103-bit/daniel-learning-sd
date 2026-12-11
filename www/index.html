@@ -286,8 +286,10 @@ function track(e,extra){
     const native=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
     let ag='kristen';try{const p=JSON.parse(localStorage.getItem('danielProfile')||'null');if(p&&p.agama==='katolik')ag='katolik'}catch(_){}
     let g=0;try{g=+(localStorage.getItem('danielGrade')||0)||0}catch(_){}
-    const body=JSON.stringify({e,id:anonId(),p:native?'android':'web',v:(typeof APP_VERSION!=='undefined'?APP_VERSION:''),g:(typeof state!=='undefined'&&state.grade)||g,a:ag,...(extra||{})});
-    if(navigator.sendBeacon)navigator.sendBeacon(STAT_URL,body);else fetch(STAT_URL,{method:'POST',body,keepalive:true}).catch(()=>{});
+    const body=JSON.stringify({app:'daniel',e,id:anonId(),p:native?'android':'web',v:(typeof APP_VERSION!=='undefined'?APP_VERSION:''),g:(typeof state!=='undefined'&&state.grade)||g,a:ag,...(extra||{})});
+    // dikirim sebagai application/json (firewall hosting menolak text/plain)
+    const blob=new Blob([body],{type:'application/json'});
+    if(!(navigator.sendBeacon&&navigator.sendBeacon(STAT_URL,blob)))fetch(STAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true}).catch(()=>{});
   }catch(e){}
 }
 function daily(){let d=load('danielDaily',null);if(!d||d.date!==todayKey())d={date:todayKey(),star:false,words:[],read:[],journal:false};['words','read'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});return d}
@@ -1506,7 +1508,7 @@ if(isNativeApp()){const u=$('unduhBtn');if(u)u.classList.add('hidden');setTimeou
    Setiap kali aplikasi dibuka atau kembali dari latar belakang, cek version.json di server.
    Jika versinya baru: cache dibersihkan lalu aplikasi dibuka ulang otomatis.
    Tidak dilakukan saat anak sedang mengerjakan kuis/tryout (ditunda sampai selesai). */
-const APP_VERSION='2026.12.11-2';
+const APP_VERSION='2026.12.11-3';
 function sedangSibuk(){
   try{
     if(TO.timer&&!TO.paused)return true;
