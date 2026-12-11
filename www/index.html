@@ -1483,6 +1483,42 @@ function tampilPembaruan(rel,latest,ver){
   <div class="btn-row"><button class="primary" data-act="apkDownload">${ic('download','sm')} Unduh versi baru</button><button class="secondary" data-act="closeModal">Nanti saja</button><button class="secondary" data-act="apkSkip" data-v="${latest}">Lewati versi ini</button></div></div></div>`;
 }
 if(isNativeApp()){const u=$('unduhBtn');if(u)u.classList.add('hidden');setTimeout(cekPembaruanApk,3000)}
+/* ---------- 19. PEMBARUAN OTOMATIS + BERSIHKAN CACHE ----------
+   Setiap kali aplikasi dibuka atau kembali dari latar belakang, cek version.json di server.
+   Jika versinya baru: cache dibersihkan lalu aplikasi dibuka ulang otomatis.
+   Tidak dilakukan saat anak sedang mengerjakan kuis/tryout (ditunda sampai selesai). */
+const APP_VERSION='2026.12.11-1';
+function sedangSibuk(){
+  try{
+    if(TO.timer&&!TO.paused)return true;
+    return Object.values(QUIZ).some(q=>q&&!q.done&&q.answers&&q.answers.some(a=>String(a).trim()!==''));
+  }catch(e){return false}
+}
+async function bersihkanCache(){
+  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+  try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
+}
+let cekVersiJalan=false;
+async function cekVersiWeb(){
+  if(cekVersiJalan||location.protocol!=='https:')return;cekVersiJalan=true;
+  try{
+    const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const v=String((await r.json()).v||'');
+    if(!v||v===APP_VERSION)return;
+    let sudah='';try{sudah=sessionStorage.getItem('danielReloadFor')||''}catch(e){}
+    if(sudah===v)return; // sudah dicoba sekali di sesi ini, hindari muat ulang berulang
+    if(sedangSibuk())return; // dicek lagi saat aplikasi dibuka berikutnya
+    try{sessionStorage.setItem('danielReloadFor',v)}catch(e){}
+    toast('Ada versi baru! Memperbarui aplikasi...');
+    await bersihkanCache();
+    setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(v)),900);
+  }catch(e){}finally{cekVersiJalan=false}
+}
+try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+setTimeout(cekVersiWeb,1500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cekVersiWeb()});
+setInterval(()=>{if(document.visibilityState==='visible')cekVersiWeb()},30*60*1000);
+try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener('resume',()=>cekVersiWeb())}catch(e){}
 // Mode offline (PWA): untuk versi web dan aplikasi Android yang memuat situs live.
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='localhost'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
